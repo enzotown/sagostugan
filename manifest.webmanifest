@@ -1,0 +1,15 @@
+{
+  "name": "Sagostugan — Kotten berättar en saga du väljer",
+  "short_name": "Sagostugan",
+  "description": "Kotten berättar en liten saga och barnet väljer vad som händer. Svensk röst, inga fel svar, ingen tidspress. Sagolek för barn 4–7 år.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#f6e6cd",
+  "theme_color": "#f6e6cd",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

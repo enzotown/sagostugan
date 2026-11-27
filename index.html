@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sagostugan — Kotten berättar en saga du väljer</title>
+<meta name="description" content="Kotten berättar en liten saga och barnet väljer vad som händer: hämta stjärnan, baka kakan eller segla med båten. Svensk röst, inga fel svar, ingen tidspress. Sagolek för barn 4–7 år.">
+<meta name="theme-color" content="#f6e6cd">
+<meta property="og:title" content="Sagostugan — Kotten berättar en saga du väljer">
+<meta property="og:description" content="Kotten hittar en stjärna i gräset. Vad ska han göra? Du väljer, och sagan fortsätter.">
+<meta property="og:image" content="https://sagostugan.shipholm.dev/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --papper: #fdf6e9;
+    --ink: #4a3f39;
+    --dim: #8d7c6c;
+    --gul: #ef8f34;
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #f6e6cd; color: var(--ink);
+    font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    overscroll-behavior: none;
+  }
+  #app {
+    position: relative; height: 100%; width: 100%;
+    display: flex; flex-direction: column;
+    padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+    box-sizing: border-box; gap: 8px;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 0 0 auto; }
+  .titel { font-weight: 700; font-size: 20px; letter-spacing: .2px; }
+  .stjarnor {
+    display: flex; align-items: center; gap: 6px; font-weight: 700; color: #c98a12;
+    background: #fff6df; border: 2px solid rgba(200,150,40,.35); border-radius: 999px;
+    padding: 4px 12px; font-size: 17px;
+  }
+  #scen {
+    position: relative; flex: 1 1 auto; min-height: 120px;
+    border-radius: 22px; overflow: hidden;
+    background: #e9d7bd; box-shadow: inset 0 0 0 2px rgba(74,63,57,.08);
+  }
+  #d canvas { display: block; width: 100%; height: 100%; }
+  #d { position: absolute; inset: 0; }
+  .papper {
+    flex: 0 0 auto; background: var(--papper); border-radius: 20px;
+    padding: 12px 14px; box-shadow: 0 4px 0 rgba(74,63,57,.10);
+    font-size: clamp(16px, 3.4vw, 22px); line-height: 1.3; font-weight: 600;
+    max-height: 32vh; overflow: auto;
+  }
+  .val { display: flex; gap: 10px; flex: 0 0 auto; }
+  .val button {
+    flex: 1 1 0; min-height: 76px; border: 0; border-radius: 18px; cursor: pointer;
+    background: #fffaf3; color: var(--ink); font: inherit; font-weight: 700;
+    font-size: clamp(15px, 3.2vw, 20px); padding: 10px 8px;
+    box-shadow: 0 4px 0 rgba(74,63,57,.14), inset 0 0 0 2px rgba(74,63,57,.10);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    transition: transform .08s ease, box-shadow .08s ease;
+    touch-action: manipulation;
+  }
+  .val button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(74,63,57,.14), inset 0 0 0 2px rgba(74,63,57,.14); }
+  .val button .p { font-size: 30px; line-height: 1; }
+  .val button:disabled { opacity: .55; }
+  .fot { display: flex; gap: 10px; flex: 0 0 auto; }
+  .fot button {
+    flex: 1 1 0; min-height: 48px; border-radius: 14px; border: 0; cursor: pointer;
+    background: #f3e5cc; color: var(--ink); font: inherit; font-weight: 700; font-size: 16px;
+    box-shadow: inset 0 0 0 2px rgba(74,63,57,.10);
+  }
+  .fot button:active { transform: translateY(2px); }
+  .lgr22 {
+    position: fixed; left: 8px; bottom: 4px; opacity: .45; font-size: 11px;
+    color: #3f3a34; text-decoration: none; background: rgba(255,250,243,.8);
+    border-radius: 8px; padding: 2px 6px; z-index: 5;
+  }
+  .slut { text-align: center; font-weight: 700; color: #2f8f6b; }
+  @media (min-aspect-ratio: 5/4) {
+    #app { max-width: 1000px; margin: 0 auto; }
+    .papper { max-height: 26vh; }
+  }
+
+  .rostkredit { position:fixed; right:8px; bottom:6px; max-width:44vw; font:11px/1.35 "Trebuchet MS",Verdana,sans-serif;
+    color:#4a3f39; opacity:.55; text-align:right; z-index:40; }
+  .rostkredit a { color:inherit; }
+  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:52vw; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="titel">Sagostugan</div>
+    <div class="stjarnor">★ <span id="stj">0</span></div>
+  </header>
+  <div id="scen"><div id="d"><canvas id="c"></canvas></div></div>
+  <div class="papper" id="txt">…</div>
+  <div class="val" id="val"></div>
+  <div class="fot">
+    <button id="igen" aria-label="Läs igen"><span class="kn-ikon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="#4a3f39"/><path d="M15 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="#4a3f39" stroke-width="1.9" stroke-linecap="round"/><path d="M17.4 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#4a3f39" stroke-width="1.9" stroke-linecap="round"/></svg></span>Läs igen</button>
+    <button id="ny" aria-label="Ny saga"><span class="kn-ikon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 5.6c2.6-1.1 5.3-1.1 8.5.5v12.6c-3.2-1.6-5.9-1.6-8.5-.5z" fill="#e9b97c" stroke="#8a5a2b" stroke-width="1.5" stroke-linejoin="round"/><path d="M20.5 5.6c-2.6-1.1-5.3-1.1-8.5.5v12.6c3.2-1.6 5.9-1.6 8.5-.5z" fill="#f3d3a6" stroke="#8a5a2b" stroke-width="1.5" stroke-linejoin="round"/></svg></span>Ny saga</button>
+    <button id="ai" aria-label="Hitta på en saga" hidden>Hitta på</button>
+  </div>
+</div>
+<a class="lgr22" href="larare.html" aria-label="Lärarsida">Lgr22</a>
+<script src="kotten.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="app.js"></script>
+<p class="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice (k2-fsa, CC BY-NC) · Higgs Materials/Boson AI · Meta Llama 3</a></p>
+</body>
+</html>
