@@ -1,6 +1,6 @@
 /* Sagostugan — service worker. Cachas bara på https (se index.html). */
-const CACHE = 'kotten-sagostugan-v10';
-const ASSETS = ["sma-ljud.js", "app.js", "index.html", "kotten.js", "larare.html", "ljud/roster.txt",
+const CACHE = 'kotten-sagostugan-v11';
+const ASSETS = ["sma-ljud.js", "app.js", "index.html", "kotten.js", "kotten/hej-utan.svg", "larare.html", "ljud/roster.txt",
   "manifest.webmanifest", "icon-180.png", "icon-512.png", "ljud/lines.js", "ljud/rosten.js",
   "ljud/sagostugan-01.mp3",
   "ljud/sagostugan-02.mp3",
