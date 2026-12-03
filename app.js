@@ -198,7 +198,6 @@ function say(text) {
     if (!window.__rostUpplast) { vantar = text; return; }
     if (window.__rost(text)) return;
   }
-  if (window.__rostStopp) window.__rostStopp();
   inspelad(text);
 }
 
@@ -625,6 +624,7 @@ $('igen').onclick = () => {
 };
 $('ny').onclick = () => {
   if (window.__sma) __sma('knapp');
+  if (window.__rostStopp) window.__rostStopp();   /* en ny saga: den gamla tystnar */
   nySaga();
 };
 $('ai').hidden = false;
