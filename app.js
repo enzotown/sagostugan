@@ -5,6 +5,12 @@
 
 'use strict';
 
+/* Skolappar's snippet (index.html): a story is a round, for a teacher's class mode.
+   The snippet is deferred, so the first story (started while the page loads) waits for it. */
+const report = (name, value) => window.skolappar
+  ? window.skolappar.event(name, value)
+  : document.addEventListener('DOMContentLoaded', () => window.skolappar?.event(name, value), { once: true });
+
 /* ---------------- sagorna ---------------- */
 
 const SAGOR = [
@@ -495,6 +501,7 @@ function rita(ms) {
 function nySaga(idx) {
   G.saga = (typeof idx === 'number') ? idx : Math.floor(Math.random() * SAGOR.length);
   const saga = SAGOR[G.saga];
+  report('round_start');
   visa(saga.start);
   $('stj').textContent = G.stjarnor;
 }
@@ -522,7 +529,7 @@ function visa(id, tyst) {
     });
   }
   if (!tyst) say(nod.sager || nod.text);
-  if (nod.slut) stjarna();
+  if (nod.slut) { stjarna(); report('round_done'); }
 }
 
 function välj(v) {
@@ -587,6 +594,7 @@ function byggAiSaga(text) {
   };
   SAGOR.push(saga);
   G.saga = SAGOR.length - 1;
+  report('round_start');
   visa('a1');
 }
 
